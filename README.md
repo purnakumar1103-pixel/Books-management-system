@@ -6,6 +6,8 @@ Spring Boot API for a library-style books management system. The first implement
 
 Use Java 21 and Maven. Create a MySQL database named `books_management_system`, then set the connection values in `src/main/resources/application.properties` for your local MySQL installation. The current file uses `root` / `root`. Hibernate creates or updates the `books` table at startup.
 
+The datasource can also be overridden with `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`, and `SPRING_DATASOURCE_DRIVER_CLASS_NAME`.
+
 ```sh
 mvn spring-boot:run
 ```
@@ -43,3 +45,26 @@ curl 'http://localhost:8080/api/books?q=java&page=0&size=10&sort=title,asc'
 ```
 
 The list response contains `content`, `page`, `size`, `totalElements`, and `totalPages`. Validation and missing-book errors use `application/problem+json`. ISBN uniqueness and access controls have not been decided or implemented yet.
+
+## Physical copy API
+
+Each physical copy has a unique barcode and one of these statuses: `AVAILABLE`, `LOANED`, `RESERVED`, or `UNAVAILABLE`.
+
+| Method | Path | Description |
+| --- | --- | --- |
+| `POST` | `/api/books/{bookId}/copies` | Add a copy |
+| `GET` | `/api/books/{bookId}/copies` | List a book's copies |
+| `GET` | `/api/books/{bookId}/copies/{copyId}` | Get a copy belonging to a book |
+| `PUT` | `/api/books/{bookId}/copies/{copyId}` | Update a copy |
+| `DELETE` | `/api/books/{bookId}/copies/{copyId}` | Remove a copy |
+| `GET` | `/api/copies/{copyId}` | Get a copy |
+| `PUT` | `/api/copies/{copyId}` | Update a copy |
+| `DELETE` | `/api/copies/{copyId}` | Remove a copy |
+
+Book responses include `totalCopies` and `availableCopies`.
+
+```sh
+curl -i -X POST http://localhost:8080/api/books/1/copies \
+  -H 'Content-Type: application/json' \
+  -d '{"barcode":"COPY-001","status":"AVAILABLE"}'
+```
