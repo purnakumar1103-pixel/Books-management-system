@@ -27,9 +27,9 @@ Check an item only when the feature is implemented and verified.
 
 ### Physical copies
 
-- [ ] The system records individual physical copies separately from book titles.
-- [ ] Staff can add, view, update, and remove copies.
-- [ ] Users can see total and available copy counts for a book.
+- [x] The system records individual physical copies separately from book titles.
+- [x] Staff can add, view, update, and remove copies.
+- [x] Users can see total and available copy counts for a book.
 - [ ] A copy's availability reflects its active loan or reservation state.
 
 ### Members
