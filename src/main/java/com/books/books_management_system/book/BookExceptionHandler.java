@@ -17,6 +17,21 @@ public class BookExceptionHandler {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
 	}
 
+	@ExceptionHandler(BookCopyNotFoundException.class)
+	public ProblemDetail handleCopyNotFound(BookCopyNotFoundException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.NOT_FOUND, exception.getMessage());
+	}
+
+	@ExceptionHandler(DuplicateBarcodeException.class)
+	public ProblemDetail handleDuplicateBarcode(DuplicateBarcodeException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+	}
+
+	@ExceptionHandler(IllegalStateException.class)
+	public ProblemDetail handleIllegalState(IllegalStateException exception) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, exception.getMessage());
+	}
+
 	@ExceptionHandler(InvalidBookQueryException.class)
 	public ProblemDetail handleInvalidQuery(InvalidBookQueryException exception) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, exception.getMessage());

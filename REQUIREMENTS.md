@@ -27,10 +27,10 @@ Check an item only when the feature is implemented and verified.
 
 ### Physical copies
 
-- [ ] The system records individual physical copies separately from book titles.
-- [ ] Staff can add, view, update, and remove copies.
-- [ ] Users can see total and available copy counts for a book.
-- [ ] A copy's availability reflects its active loan or reservation state.
+- [x] The system records individual physical copies separately from book titles.
+- [x] Staff can add, view, update, and remove copies.
+- [x] Users can see total and available copy counts for a book.
+- [x] A copy's availability reflects its active loan or reservation state.
 
 ### Members
 
@@ -57,7 +57,7 @@ Check an item only when the feature is implemented and verified.
 ## Technical requirements
 
 - [x] Store catalog data in the database.
-- [ ] Store copy, member, and loan data in the database.
+- [x] Store copy data in the database (member and loan data pending).
 - [x] Validate book data, including required fields and ISBN format.
 - [x] Return clear book API errors with appropriate HTTP status codes.
 - [x] Keep book request handling, business rules, and persistence in separate controller, service, and repository layers.
@@ -75,4 +75,4 @@ Check an item only when the feature is implemented and verified.
 
 ## Current project state
 
-The book catalog CRUD and search API is implemented and tested with H2. The application uses MySQL when run normally. Catalog endpoints are currently open to all callers because authentication has not been implemented. Physical copies, members, loans, and the remaining library features have not been implemented yet.
+The book catalog CRUD, search API, and physical copy inventory are implemented and tested with H2. The application uses MySQL when run normally. Catalog and copy endpoints are currently open to all callers because authentication has not been implemented. Members, loans, and the remaining library features have not been implemented yet.

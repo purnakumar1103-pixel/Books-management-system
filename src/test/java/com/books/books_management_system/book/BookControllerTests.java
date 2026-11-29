@@ -27,10 +27,14 @@ class BookControllerTests {
 	@Autowired
 	private BookRepository repository;
 
+	@Autowired
+	private BookCopyRepository copyRepository;
+
 	private MockMvc mvc;
 
 	@BeforeEach
 	void setUp() {
+		copyRepository.deleteAll();
 		repository.deleteAll();
 		mvc = MockMvcBuilders.webAppContextSetup(context).build();
 	}
