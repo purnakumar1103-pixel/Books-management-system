@@ -2,9 +2,38 @@
 
 Spring Boot API for a library-style books management system. The first implemented feature is the book catalog. See [REQUIREMENTS.md](REQUIREMENTS.md) for the full development checklist.
 
+See [DATABASE_SETUP.md](DATABASE_SETUP.md) for connecting to the shared Neon PostgreSQL database.
+
 ## Run locally
 
-Use Java 21 and Maven. Create a MySQL database named `books_management_system`, then set the connection values in `src/main/resources/application.properties` for your local MySQL installation. The current file uses `root` / `root`. Hibernate creates or updates the `books` table at startup.
+Use Java 21 and Maven. By default, the application uses the team's shared Neon PostgreSQL database. Set `DB_PASSWORD` before starting it; the JDBC URL and username are configured in `src/main/resources/application.properties`.
+
+| Variable | Value |
+| --- | --- |
+| `DB_PASSWORD` | Database password |
+
+On Windows PowerShell, set it for the current terminal session:
+
+```powershell
+$securePassword = Read-Host "Neon database password" -AsSecureString
+$env:DB_PASSWORD = [System.Net.NetworkCredential]::new("", $securePassword).Password
+.\mvnw.cmd spring-boot:run
+```
+
+Each teammate should configure the same database credentials in their own environment. Do not commit credentials to the repository; share them privately or through a team secrets manager. Hibernate creates or updates the schema at startup.
+
+To run the API locally with temporary H2 data instead, start it with the `h2` profile:
+
+```powershell
+$env:SPRING_PROFILES_ACTIVE = "h2"
+.\mvnw.cmd spring-boot:run
+```
+
+H2 data is isolated from Neon and is discarded when the application stops. After stopping the app, clear the profile before a normal Neon run:
+
+```powershell
+Remove-Item Env:SPRING_PROFILES_ACTIVE
+```
 
 ```sh
 mvn spring-boot:run
@@ -16,7 +45,7 @@ Run the tests with:
 mvn test
 ```
 
-The tests use an in-memory H2 database, so they do not require MySQL.
+The tests use an in-memory H2 database, so they do not require access to the shared PostgreSQL database.
 
 ## Book API
 
